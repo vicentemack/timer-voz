@@ -1,14 +1,14 @@
 {
   "name": "PRS Timer Voz",
-  "version": "3.32",
+  "version": "3.33",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
-        { "path": "PRS_Timer_Voz_v3_32_parte1.bin", "offset": 0 },
-        { "path": "PRS_Timer_Voz_v3_32_parte2.bin", "offset": 57344 }
+        { "path": "PRS_Timer_Voz_v3_33_parte1.bin", "offset": 0 },
+        { "path": "PRS_Timer_Voz_v3_33_parte2.bin", "offset": 57344 }
       ]
     }
   ]
