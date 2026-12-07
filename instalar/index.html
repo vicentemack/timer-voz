@@ -144,7 +144,7 @@
     </li>
     <li>Espera a que diga <b>Installation complete!</b> (un par de minutos) y pica <b>Next</b>.</li>
     <li>Si la pantalla del StickS3 se queda negra, dale <b>doble clic</b> al botón de encendido para apagarlo y <b>un clic</b> para prenderlo. Debe mostrar <b>0</b> arriba y <b>105</b> abajo, en blanco.</li>
-    <li>Abajo, en gris, sale el <b>nombre de tu timer</b> (por ejemplo <code>TimerS3-7C2A</code>). Cada aparato tiene el suyo. Debajo del nombre sale el umbral de arranque: <code>ARRANQUE 0.20 g</code>.</li>
+    <li>Abajo de los segundos salen dos renglones. El de arriba es el umbral de arranque: <code>ARRANQUE 0.20 g</code>. El de abajo es el <b>nombre de tu timer</b>, una diagonal y la versión del programa (por ejemplo <code>TimerS3-7C2A/v3.35</code>). Cada aparato tiene su nombre; si dice <code>v3.35</code>, ya traes esta versión.</li>
   </ol>
   <div class="botones no-impreso">
     <esp-web-install-button manifest="manifest.json">
@@ -172,7 +172,7 @@
     <li>Toca <b>Instalar</b>. Si Play Protect avisa que no conoce la app (porque no viene de la Play Store), puedes dejar que la analice o tocar <b>Más detalles → Instalar de todas formas</b>.</li>
     <li>Abre <b>PRS Timer Voz</b> y toca <b>Conectar con el timer</b>. Permite <b>Dispositivos cercanos</b> y las notificaciones. En Android 8 a 11, en lugar de Dispositivos cercanos te pide <b>Ubicación</b>: acéptala y deja prendida la ubicación del teléfono, porque sin ella no encuentra el timer.</li>
     <li>Toca <b>Quitar el ahorro de batería a esta app</b> y quítaselo, para que el teléfono no la cierre.</li>
-    <li><b>La primera vez, prende solo tu timer.</b> La app se conecta, dice “conectado” y se queda con él: en <b>Tu timer</b> sale el mismo nombre que ves abajo en la pantalla del StickS3. En el StickS3 aparece un <b>punto azul</b>.</li>
+    <li><b>La primera vez, prende solo tu timer.</b> La app se conecta, dice “conectado” y se queda con él: en <b>Tu timer</b> sale el mismo nombre que ves abajo en la pantalla del StickS3 (lo que va antes de la diagonal). En el StickS3 aparece un <b>punto azul</b>.</li>
   </ol>
   <p class="nota">Si un día quieres usar otro timer, toca <b>Cambiar de timer</b> con solo ese timer prendido.</p>
   <h3>Así se ve (fotos de una instalación real)</h3>
@@ -219,16 +219,16 @@
   <p>Ya armado, el tiempo arranca con el primer movimiento que llegue al umbral de arranque. Viene en <b>0.20 g</b> y tiene seis pasos: <b>0.20, 0.18, 0.16, 0.14, 0.12 y 0.10 g</b>. Entre más bajo el número, menos movimiento hace falta.</p>
   <ul>
     <li><b>Para cambiarlo:</b> en la pantalla del timer, antes de picar el azul (números blancos), deja apretado el botón <b>lateral 1 segundo</b>. Cada vez baja 0.02 g; después de 0.10 regresa a 0.20. Se queda guardado aunque lo apagues.</li>
-    <li><b>Dónde se ve:</b> abajo, debajo del nombre del timer: <code>ARRANQUE 0.20 g</code>, con el número en amarillo.</li>
+    <li><b>Dónde se ve:</b> abajo de los segundos, arriba del nombre del timer: <code>ARRANQUE 0.20 g</code>, con el número en amarillo.</li>
     <li><b>Si no arranca</b> cuando te mueves, bájalo. <b>Si arranca solo</b> mientras esperas la salida, súbelo y quédate más quieto ya armado.</li>
     <li><b>Como referencia</b>, en una prueba con el aparato en la mano (6 de diciembre de 2026) marcó: quieto, de 0.07 a 0.11 g; caminando, de 0.22 a 0.24 g; bajando el rifle, 0.78 g. Montado en tu rifle puede marcar distinto: pruébalo en casa antes de un match.</li>
   </ul>
-  <p class="nota">Hasta la versión 3.32 este umbral era fijo en 1 g y un movimiento suave no lo arrancaba. Desde la versión 3.34, al arrancar (con el movimiento o a mano con el azul) el tiempo empieza con medio segundo ya corrido: los avisos y el final llegan medio segundo antes. Si ya tenías el programa, vuelve a cargarlo con el Paso 1, sin marcar <i>Erase device</i>.</p>
+  <p class="nota">Hasta la versión 3.32 este umbral era fijo en 1 g y un movimiento suave no lo arrancaba. Desde la versión 3.34, al arrancar (con el movimiento o a mano con el azul) el tiempo empieza con medio segundo ya corrido: los avisos y el final llegan medio segundo antes. Desde la versión 3.35, el umbral de arranque y el nombre del timer salen con letra del doble de tamaño, y junto al nombre va la versión del programa. Si ya tenías el programa, vuelve a cargarlo con el Paso 1, sin marcar <i>Erase device</i>.</p>
 
   <h2 id="pantallas">Pantallas del StickS3</h2>
   <p>Arriba van tus tiros y abajo los segundos que quedan. El color cubre toda la pantalla. Del tiro 11 en adelante el número parpadea, para avisarte que ya pasaste de 10.</p>
   <div class="pantallas">
-    <figure><img src="img/stick-listo.png" alt="Listo: 0 tiros, 105 s, nombre del timer, umbral de arranque y punto azul"><figcaption><b>Listo.</b> Abajo, su nombre y el umbral de arranque; el punto azul es el teléfono conectado</figcaption></figure>
+    <figure><img src="img/stick-listo.png" alt="Listo: 0 tiros, 105 s, umbral de arranque, nombre del timer con la versión del programa y punto azul"><figcaption><b>Listo.</b> Abajo, el umbral de arranque y el nombre con la versión; el punto azul es el teléfono conectado</figcaption></figure>
     <figure><img src="img/stick-espera.png" alt="Espera de 5 segundos"><figcaption><b>Espera 5 a 1.</b> Acomódate</figcaption></figure>
     <figure><img src="img/stick-armado.png" alt="Armado en verde"><figcaption><b>Armado.</b> Arranca al mover el rifle</figcaption></figure>
     <figure><img src="img/stick-verde.png" alt="Verde los primeros 60 segundos"><figcaption><b>Verde:</b> primeros 60 s</figcaption></figure>
@@ -236,7 +236,7 @@
     <figure><img src="img/stick-rojo.png" alt="Rojo los ultimos 15 segundos"><figcaption><b>Rojo:</b> últimos 15 s (parpadea)</figcaption></figure>
     <figure><img src="img/stick-fin.png" alt="Fin en 0"><figcaption><b>En 0.</b> Se apaga 30 s después</figcaption></figure>
   </div>
-  <p class="nota">Los dibujos son aproximados; el nombre <code>TimerS3-7C2A</code> es un ejemplo. Desde el minuto, en amarillo y rojo, los colores se invierten cada medio segundo.</p>
+  <p class="nota">Los dibujos son aproximados; el nombre <code>TimerS3-7C2A</code> es un ejemplo y <code>v3.35</code> es la versión del programa. Desde el minuto, en amarillo y rojo, los colores se invierten cada medio segundo.</p>
 
   <h3>La app</h3>
   <ul>
@@ -265,17 +265,17 @@
   <h2 id="archivos">Archivos y código</h2>
   <table>
     <tr><th>Archivo</th><th>Qué es</th></tr>
-    <tr><td><code>PRS_Timer_Voz_v3_34.bin</code></td><td>El programa ya compilado, en un solo archivo (va en la dirección 0x0). Es el mismo programa que carga el botón del Paso 1, pero cargado a mano borra los ajustes guardados (tiempo de la etapa, umbral y ganancia).</td></tr>
-    <tr><td><code>PRS_Timer_Voz_v3_34.ino</code></td><td>El mismo programa, en código (C++ de Arduino), para quien lo quiera cambiar</td></tr>
+    <tr><td><code>PRS_Timer_Voz_v3_35.bin</code></td><td>El programa ya compilado, en un solo archivo (va en la dirección 0x0). Es el mismo programa que carga el botón del Paso 1, pero cargado a mano borra los ajustes guardados (tiempo de la etapa, umbral y ganancia).</td></tr>
+    <tr><td><code>PRS_Timer_Voz_v3_35.ino</code></td><td>El mismo programa, en código (C++ de Arduino), para quien lo quiera cambiar</td></tr>
     <tr><td><code>PRS_Timer_Voz_App_v1_2.apk</code></td><td>La app de Android, versión 1.2</td></tr>
-    <tr><td><code>PRS_Timer_Voz_Instructivo_v15.pdf</code></td><td>Este instructivo en PDF</td></tr>
+    <tr><td><code>PRS_Timer_Voz_Instructivo_v16.pdf</code></td><td>Este instructivo en PDF</td></tr>
   </table>
   <ul>
     <li><a href="https://drive.google.com/drive/folders/1an5J0CpKaEJ-mXKpKTHvsj7ES79j6TT6">Carpeta en Google Drive</a> (solo para descargar)</li>
     <li><a href="https://github.com/vicentemack/timer-voz">Código en GitHub</a> (programa, app y páginas)</li>
     <li>Dónde comprar el StickS3: <a href="https://www.amazon.com.mx/M5Stack-Official-M5StickS3-ESP32S3-desarrollo/dp/B0GWHN8HK3">Amazon México</a> · <a href="https://www.mercadolibre.com.mx/m5stack-m5sticks3-esp32-s3-portable-iot-development-kit/p/MLM2092221610">Mercado Libre</a> · AliExpress (búscalo como “M5StickS3”)</li>
   </ul>
-  <p class="nota">PRS Timer Voz · versión beta · programa 3.34 · 6 de diciembre de 2026</p>
+  <p class="nota">PRS Timer Voz · versión beta · programa 3.35 · 6 de diciembre de 2026</p>
 </main>
 </body>
 </html>
