@@ -1,4 +1,4 @@
-// PRS Timer Voz - Timer y contador M5StickS3 - v3.33 (6-dic-2026)
+// PRS Timer Voz - Timer y contador M5StickS3 - v3.34 (6-dic-2026)
 // PANTALLA DE TIMER (la normal), en vertical: arriba los tiros en grande,
 // abajo los segundos que quedan y hasta abajo 5 barritas de bateria.
 //  - Tiempo de la etapa: 105 o 120 s; se escoge en la pantalla de prueba.
@@ -21,6 +21,9 @@
 //    bajando el rifle 0.78 g. Entre mas bajo, mas facil arranca solo si te mueves ya armado.
 //    Los primeros 0.2 s despues de los 3 bips de armado no cuentan, para que el propio bip
 //    no lo arranque. El umbral de golpe para contar tiros (1 a 10 g) es otro y no cambia.
+//  - Adelanto (v3.34): al arrancar, por movimiento o a mano con el azul, el tiempo empieza con
+//    medio segundo ya corrido (104.5 en vez de 105), para compensar lo que tardas en reaccionar
+//    al bip del RO. Los avisos y el final llegan ese medio segundo antes.
 //  - Bips (v3.29): 3 al picar el azul y 3 cuando queda armado, de 0.12 s con 0.12 s de pausa;
 //    6 cortitos al arrancar el tiempo (0.07 s con 0.075 s de pausa, ~0.8 s); y 6 al acabarse
 //    el tiempo, de 0.12 s con 0.12 s de pausa (como desde la v3.23).
@@ -147,6 +150,7 @@ const int      ARRANQUE_FABRICA = 0;        // 0.20 g, si nunca se ha cambiado (
 const uint32_t GUARDA_ARRANQUE_MS = 200;    // v3.33: despues de los 3 bips de armado, esto sin sentir el movimiento
 int            iArranque        = ARRANQUE_FABRICA;
 const uint32_t ESPERA_MS        = 5000;     // v3.29: despues de los 3 bips del clic, 5 s para acomodarte (no siente el movimiento)
+const uint32_t ADELANTO_MS      = 500;      // v3.34: el tiempo arranca con esto ya corrido (lo que tardas en reaccionar al bip del RO)
 const uint32_t BATERIA_CADA_MS  = 5000;     // cada cuanto revisa la bateria
 const uint16_t REGRESAR_MS      = 1500;     // azul apretado este tiempo: regresa al inicio o cambia el tiempo
 const uint32_t PRUEBA_CADA_MS   = 250;      // refresco de la pantalla de prueba
@@ -815,13 +819,13 @@ void iniciar(uint32_t t0) {        // t0: cuando arranco (el movimiento o el cli
   tiros = 0;
   etapaN++;                        // etapa nueva para el registro
   memoria.putInt("etapa_n", etapaN);
-  tInicio = t0;
+  tInicio = t0 - ADELANTO_MS;      // v3.34: arranca con medio segundo ya corrido, por movimiento o a mano
   estado = CORRIENDO;
   movArranque = false;
   haySonido = false;
   hayGolpe = false;
   avisosDados = 0;                 // v3.31: avisos de 60, 45, 25 y de 10 a 1 s otra vez
-  Serial.printf("INICIO etapa %d\n", etapaN);
+  Serial.printf("INICIO etapa %d (adelanto %d ms)\n", etapaN, (int)ADELANTO_MS);
   char m[16];
   snprintf(m, sizeof(m), "INICIO,%d", TIEMPOS_ETAPA[iTiempo]);
   bleAvisar(m);                    // v3.30: el telefono sabe que arranco
@@ -930,7 +934,7 @@ void manejarBotones() {
     else if (M5.BtnA.wasClicked()) iniciar(millis());             // armado: otro clic arranca a mano
   } else if (estado == TERMINADO) {
     if (M5.BtnA.wasClicked()) regresarAlInicio();                 // en 0: un clic regresa al inicio (al soltar)
-  } else if (M5.BtnA.wasHold() && millis() - tInicio > 2000) {
+  } else if (M5.BtnA.wasHold() && millis() - tInicio > 2000 + ADELANTO_MS) {   // v3.34: mismos 2 s reales que antes
     regresarAlInicio();                                           // corriendo: apretado 1.5 s regresa al inicio
   }
 }
@@ -1012,9 +1016,9 @@ void setup() {
   int motivo = (int)esp_reset_reason();  // v3.30: por que arranco (4 = se trabo y se reinicio solo)
   int panicos = memoria.getInt("panicos", 0);
   if (motivo == (int)ESP_RST_PANIC) memoria.putInt("panicos", ++panicos);
-  Serial.printf("v3.33 BMI270 dir=0x%02X rapido=%d umbral=%.1f g sonido=%d salto=%d en %d ms etapa=%d s gan=%d%% arranque=%.2f g espera=%d s ble=%s reset=%d panicos=%d\n",
+  Serial.printf("v3.34 BMI270 dir=0x%02X rapido=%d umbral=%.1f g sonido=%d salto=%d en %d ms etapa=%d s gan=%d%% arranque=%.2f g espera=%d s adelanto=%d ms ble=%s reset=%d panicos=%d\n",
                 bmi, imuRapido, UMBRALES_GOLPE[iUmbral], UMBRAL_SONIDO, SALTO_MIN, SUBIDA_MS,
-                TIEMPOS_ETAPA[iTiempo], GANANCIAS[iGanancia], UMBRALES_ARRANQUE[iArranque], (int)(ESPERA_MS / 1000), bleNombre,
+                TIEMPOS_ETAPA[iTiempo], GANANCIAS[iGanancia], UMBRALES_ARRANQUE[iArranque], (int)(ESPERA_MS / 1000), (int)ADELANTO_MS, bleNombre,
                 motivo, panicos);
   Serial.printf("REGISTRO fs=%d eventos=%d ultima_etapa=%d (escribe LOG para bajarlo) apagado=%lu min usb=%d mV\n",
                 fsOk, eventosGuardados, etapaN, (unsigned long)(APAGADO_MS / 60000),
