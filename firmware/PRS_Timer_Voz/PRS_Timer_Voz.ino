@@ -1,16 +1,26 @@
-// PRS Timer Voz - Timer y contador M5StickS3 - v3.32 (26-nov-2026)
+// PRS Timer Voz - Timer y contador M5StickS3 - v3.33 (6-dic-2026)
 // PANTALLA DE TIMER (la normal), en vertical: arriba los tiros en grande,
 // abajo los segundos que quedan y hasta abajo 5 barritas de bateria.
 //  - Tiempo de la etapa: 105 o 120 s; se escoge en la pantalla de prueba.
 //  - Boton azul del frente:
 //      listo (blanco, en 105 o 120): un clic suena 3 bips y abajo cuenta ESPERA 5 a 1:
 //        tienes 5 s para acomodarte y quedarte quieto (v3.29). Luego suenan otros 3 bips,
-//        los numeros se ponen verdes y abajo dice ARMADO: el primer movimiento del rifle de
-//        1 g o mas (al bajarlo para acomodarlo en la estacion) arranca el timer con 6 bips
-//        cortitos. En la espera o armado, otro clic arranca a mano y apretado 1.5 s lo desarma;
+//        los numeros se ponen verdes y abajo dice ARMADO: el primer movimiento del rifle que
+//        llegue al umbral de arranque (de fabrica 0.20 g; al bajarlo para acomodarlo en la
+//        estacion) arranca el timer con 6 bips cortitos. En la espera o armado, otro clic
+//        arranca a mano y apretado 1.5 s lo desarma;
 //      corriendo: dejarlo apretado 1.5 s regresa al inicio (un roce no borra nada);
 //      en 0: un clic regresa al inicio.
 //    Al regresar al inicio los tiros quedan en 0 y espera otro clic para armarlo.
+//  - Umbral de arranque (v3.33): cuanto movimiento arranca el timer ya armado. En la pantalla
+//    del timer, en listo, dejar apretado el lateral 1 s lo baja 0.02 g: 0.20, 0.18, 0.16, 0.14,
+//    0.12 y 0.10 g (despues de 0.10 regresa a 0.20). Se ve abajo, en amarillo, debajo del
+//    nombre, y se queda guardado aunque lo apagues. De fabrica 0.20 g. De la v3.28 a la v3.32
+//    era fijo en 1 g, y bajar el rifle con suavidad no lo arrancaba. Medido por Vicente el
+//    6-dic-2026 con el aparato en la mano: quieto 0.07 a 0.11 g, caminando 0.22 a 0.24 g y
+//    bajando el rifle 0.78 g. Entre mas bajo, mas facil arranca solo si te mueves ya armado.
+//    Los primeros 0.2 s despues de los 3 bips de armado no cuentan, para que el propio bip
+//    no lo arranque. El umbral de golpe para contar tiros (1 a 10 g) es otro y no cambia.
 //  - Bips (v3.29): 3 al picar el azul y 3 cuando queda armado, de 0.12 s con 0.12 s de pausa;
 //    6 cortitos al arrancar el tiempo (0.07 s con 0.075 s de pausa, ~0.8 s); y 6 al acabarse
 //    el tiempo, de 0.12 s con 0.12 s de pausa (como desde la v3.23).
@@ -131,7 +141,11 @@ const uint32_t ROJO_ULTIMOS_MS  = 15000;    // rojo los ultimos 15 s
 const int      TIROS_VALIDOS    = 10;       // del 11 en adelante el numero parpadea
 const uint32_t PARPADEO_MS      = 250;      // un cuarto de segundo se ve, un cuarto de segundo no
 const uint32_t PARPADEO_FONDO_MS = 500;     // v3.28: desde el minuto, los colores se invierten cada medio segundo
-const float    UMBRAL_ARRANQUE  = 1.0;      // v3.28: armado, un movimiento de esto o mas (g) arranca el timer
+const float    UMBRALES_ARRANQUE[] = {0.20, 0.18, 0.16, 0.14, 0.12, 0.10};   // v3.33: armado, un movimiento de esto o mas (g) arranca el timer
+const int      N_ARRANQUES      = 6;
+const int      ARRANQUE_FABRICA = 0;        // 0.20 g, si nunca se ha cambiado (de la v3.28 a la v3.32 era fijo en 1 g)
+const uint32_t GUARDA_ARRANQUE_MS = 200;    // v3.33: despues de los 3 bips de armado, esto sin sentir el movimiento
+int            iArranque        = ARRANQUE_FABRICA;
 const uint32_t ESPERA_MS        = 5000;     // v3.29: despues de los 3 bips del clic, 5 s para acomodarte (no siente el movimiento)
 const uint32_t BATERIA_CADA_MS  = 5000;     // cada cuanto revisa la bateria
 const uint16_t REGRESAR_MS      = 1500;     // azul apretado este tiempo: regresa al inicio o cambia el tiempo
@@ -260,6 +274,7 @@ bool confirmarBorrar = false;               // esperando el si o el no para borr
 uint32_t tConfirmar = 0;
 
 int decimasDeG(int i) { return (int)(UMBRALES_GOLPE[i] * 10 + 0.5f); }   // 4 g -> 40
+int centesimasDeG(int i) { return (int)(UMBRALES_ARRANQUE[i] * 100 + 0.5f); }   // v3.33: 0.20 g -> 20
 uint32_t totalMs() { return (uint32_t)TIEMPOS_ETAPA[iTiempo] * 1000; }   // 105 s -> 105000
 bool hayUsb() { return M5.Power.getVBUSVoltage() > USB_MV; }              // cable USB conectado
 
@@ -525,7 +540,7 @@ void procesarGolpe(float gx, float gy, float gz) {
   float imp = fabsf(sqrtf(gx * gx + gy * gy + gz * gz) - 1.0f);  // resta 1 g de gravedad
   if (imp > golpe) golpe = imp;
   uint32_t ahora = millis();
-  if (estado == ARMADO && avisoArmado && !movArranque && imp >= UMBRAL_ARRANQUE && ahora >= tSiente) {
+  if (estado == ARMADO && avisoArmado && !movArranque && imp >= UMBRALES_ARRANQUE[iArranque] && ahora >= tSiente) {
     movArranque = true;                                      // v3.28: el primer movimiento arranca el timer
     tMovArranque = ahora;                                    // (lo atiende el loop)
     gArranque = imp;
@@ -703,7 +718,7 @@ void pantallaTimer() {
   int aviso = (estado == ARMADO) ? (avisoArmado ? 1 : 10 + segundosEspera()) : (sinApagado ? 2 : 0);   // v3.29
   bool telefono = bleConectado;                          // v3.30: punto azul si el telefono esta conectado
   bool nombre = (estado == LISTO && aviso == 0);         // v3.32: en listo se ve el nombre del timer
-  int franja = (aviso * 2 + (telefono ? 1 : 0)) * 2 + (nombre ? 1 : 0);
+  int franja = ((aviso * 2 + (telefono ? 1 : 0)) * 2 + (nombre ? 1 : 0)) * 8 + iArranque;   // v3.33: tambien se redibuja si cambia el arranque
   if (redibujar || franja != ultFranja) {
     int yFranja = Y_TIEMPO + ALTO_TIEMPO;
     M5.Display.fillRect(0, yFranja, M5.Display.width(), Y_BATERIA - yFranja, TFT_BLACK);
@@ -728,8 +743,12 @@ void pantallaTimer() {
     if (nombre) {                                        // v3.32: el nombre con el que lo encuentra el telefono
       M5.Display.setTextSize(1);
       M5.Display.setTextColor(TFT_LIGHTGREY, TFT_BLACK);
-      M5.Display.setCursor(4, yFranja + 7);
+      M5.Display.setCursor(4, yFranja + 2);              // v3.33: dos renglones: arriba el nombre...
       M5.Display.print(bleNombre);
+      M5.Display.setCursor(4, yFranja + 12);             // ...y abajo el umbral de arranque,
+      M5.Display.print("ARRANQUE ");
+      M5.Display.setTextColor(TFT_YELLOW, TFT_BLACK);    // en amarillo: se cambia en el aparato
+      M5.Display.printf("%.2f g", UMBRALES_ARRANQUE[iArranque]);
     }
     if (telefono) M5.Display.fillCircle(M5.Display.width() - 6, yFranja + 11, 4, AZUL_BLE);   // v3.30
     ultFranja = franja;
@@ -840,8 +859,8 @@ void quedarArmado() {              // v3.29: pasaron los 5 s: verde, ARMADO y 3 
   bleAvisar("ARMADO");             // v3.30: el telefono dice "armado"
   if (!modoPrueba) pantallaTimer();
   pitar(BIPS_AVISO, BIP_CORTO_MS, PAUSA_BIP_MS);
-  tSiente = millis();              // desde aqui, el primer movimiento de 1 g arranca el timer
-  Serial.printf("ARMADO: arranca con el primer movimiento de %.1f g o mas\n", UMBRAL_ARRANQUE);
+  tSiente = millis() + GUARDA_ARRANQUE_MS;   // v3.33: 0.2 s despues, el primer movimiento que llegue al umbral de arranque arranca el timer
+  Serial.printf("ARMADO: arranca con el primer movimiento de %.2f g o mas\n", UMBRALES_ARRANQUE[iArranque]);
 }
 
 void manejarBotones() {
@@ -872,6 +891,11 @@ void manejarBotones() {
     iUmbral = (iUmbral + 1) % N_UMBRALES;                         // despues de 10 g regresa a 1 g
     memoria.putInt("umbral_dg", decimasDeG(iUmbral));             // se queda guardado al apagar
     Serial.printf("UMBRAL %.1f g guardado\n", UMBRALES_GOLPE[iUmbral]);
+  }
+  if (!modoPrueba && estado == LISTO && M5.BtnB.wasHold()) {      // v3.33: lateral 1 s en la pantalla del timer, en listo:
+    iArranque = (iArranque + 1) % N_ARRANQUES;                    // baja 0.02 g el umbral de arranque (despues de 0.10 regresa a 0.20)
+    memoria.putInt("arranque_cg", centesimasDeG(iArranque));      // se queda guardado al apagar
+    Serial.printf("ARRANQUE %.2f g guardado\n", UMBRALES_ARRANQUE[iArranque]);
   }
   if (modoPrueba) {
     if (M5.BtnA.wasPressed()) {                                   // azul: borra maximos, tiros y ANT
@@ -973,6 +997,10 @@ void setup() {
   for (int i = 0; i < N_GANANCIAS; i++) {
     if (GANANCIAS[i] == ganGuardada) iGanancia = i;
   }
+  int arrGuardado = memoria.getInt("arranque_cg", centesimasDeG(ARRANQUE_FABRICA));   // v3.33: ultimo umbral de arranque elegido
+  for (int i = 0; i < N_ARRANQUES; i++) {
+    if (centesimasDeG(i) == arrGuardado) iArranque = i;
+  }
   etapaN = memoria.getInt("etapa_n", 0);                                     // ultima etapa registrada
   batSesion = memoria.getInt("bat_sesion", 0) + 1;                           // otro encendido
   memoria.putInt("bat_sesion", batSesion);
@@ -984,9 +1012,9 @@ void setup() {
   int motivo = (int)esp_reset_reason();  // v3.30: por que arranco (4 = se trabo y se reinicio solo)
   int panicos = memoria.getInt("panicos", 0);
   if (motivo == (int)ESP_RST_PANIC) memoria.putInt("panicos", ++panicos);
-  Serial.printf("v3.32 BMI270 dir=0x%02X rapido=%d umbral=%.1f g sonido=%d salto=%d en %d ms etapa=%d s gan=%d%% arranque=%.1f g espera=%d s ble=%s reset=%d panicos=%d\n",
+  Serial.printf("v3.33 BMI270 dir=0x%02X rapido=%d umbral=%.1f g sonido=%d salto=%d en %d ms etapa=%d s gan=%d%% arranque=%.2f g espera=%d s ble=%s reset=%d panicos=%d\n",
                 bmi, imuRapido, UMBRALES_GOLPE[iUmbral], UMBRAL_SONIDO, SALTO_MIN, SUBIDA_MS,
-                TIEMPOS_ETAPA[iTiempo], GANANCIAS[iGanancia], UMBRAL_ARRANQUE, (int)(ESPERA_MS / 1000), bleNombre,
+                TIEMPOS_ETAPA[iTiempo], GANANCIAS[iGanancia], UMBRALES_ARRANQUE[iArranque], (int)(ESPERA_MS / 1000), bleNombre,
                 motivo, panicos);
   Serial.printf("REGISTRO fs=%d eventos=%d ultima_etapa=%d (escribe LOG para bajarlo) apagado=%lu min usb=%d mV\n",
                 fsOk, eventosGuardados, etapaN, (unsigned long)(APAGADO_MS / 60000),
