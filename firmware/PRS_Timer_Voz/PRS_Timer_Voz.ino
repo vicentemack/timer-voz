@@ -1,4 +1,4 @@
-// PRS Timer Voz - Timer y contador M5StickS3 - v3.34 (6-dic-2026)
+// PRS Timer Voz - Timer y contador M5StickS3 - v3.35 (6-dic-2026)
 // PANTALLA DE TIMER (la normal), en vertical: arriba los tiros en grande,
 // abajo los segundos que quedan y hasta abajo 5 barritas de bateria.
 //  - Tiempo de la etapa: 105 o 120 s; se escoge en la pantalla de prueba.
@@ -24,6 +24,10 @@
 //  - Adelanto (v3.34): al arrancar, por movimiento o a mano con el azul, el tiempo empieza con
 //    medio segundo ya corrido (104.5 en vez de 105), para compensar lo que tardas en reaccionar
 //    al bip del RO. Los avisos y el final llegan ese medio segundo antes.
+//  - Letreros en listo (v3.35): abajo de los segundos van dos renglones con letra de 16 px (el
+//    doble que antes): arriba ARRANQUE y su numero en amarillo; abajo el nombre del timer, una
+//    diagonal y la version del programa (TimerS3-XXXX/v3.35, que mide 131 de 135 px). El punto
+//    azul del telefono, en listo, va en el renglon de arriba. La version se cambia en VERSION_PRG.
 //  - Bips (v3.29): 3 al picar el azul y 3 cuando queda armado, de 0.12 s con 0.12 s de pausa;
 //    6 cortitos al arrancar el tiempo (0.07 s con 0.075 s de pausa, ~0.8 s); y 6 al acabarse
 //    el tiempo, de 0.12 s con 0.12 s de pausa (como desde la v3.23).
@@ -131,6 +135,8 @@
 #include <BLE2902.h>
 #include <esp_mac.h>
 
+#define VERSION_PRG "3.35"                  // v3.35: la version del programa; sale en la pantalla (en listo) y por el cable
+
 // ===== Ajustes (los umbrales se confirman en el campo) =====
 const int      TIEMPOS_ETAPA[]  = {105, 120};   // segundos de la etapa que se pueden escoger
 const int      N_TIEMPOS        = 2;
@@ -203,6 +209,7 @@ const int      BAJA_TIROS       = 1;        // los tiros bajan 1 linea de su let
 const int      Y_TIEMPO         = 102;      // y los segundos abajo;
 const int      ALTO_TIEMPO      = 96;
 const int      Y_BATERIA        = 220;      // franja negra de 198 a 220 y bateria hasta abajo
+const int      Y_LETREROS       = 180;      // v3.35: en listo, los letreros grandes (arranque y nombre/version) van de aqui a la bateria
 const int      ALTO_BATERIA     = 18;
 const uint32_t CPU_MHZ          = 80;       // 80, 160 o 240
 // ====================================================================
@@ -712,9 +719,11 @@ void pantallaTimer() {
     ultTiros = tiros;
     ultVisibles = visibles;
   }
+  bool repintoSeg = false;                               // v3.35: si se repinta el tiempo, se repintan los letreros de abajo
   if (cambioColor || seg != ultSeg) {
     numeroGrande(seg, Y_TIEMPO, ALTO_TIEMPO, 7, letra, fondo, true, 0);    // segundos: abajo
     ultSeg = seg;
+    repintoSeg = true;
   }
   ultColor = fondo;
   ultLetra = letra;
@@ -723,9 +732,11 @@ void pantallaTimer() {
   bool telefono = bleConectado;                          // v3.30: punto azul si el telefono esta conectado
   bool nombre = (estado == LISTO && aviso == 0);         // v3.32: en listo se ve el nombre del timer
   int franja = ((aviso * 2 + (telefono ? 1 : 0)) * 2 + (nombre ? 1 : 0)) * 8 + iArranque;   // v3.33: tambien se redibuja si cambia el arranque
-  if (redibujar || franja != ultFranja) {
+  if (redibujar || franja != ultFranja || (nombre && repintoSeg)) {
     int yFranja = Y_TIEMPO + ALTO_TIEMPO;
-    M5.Display.fillRect(0, yFranja, M5.Display.width(), Y_BATERIA - yFranja, TFT_BLACK);
+    int ancho = M5.Display.width();
+    M5.Display.fillRect(0, Y_LETREROS, ancho, yFranja - Y_LETREROS, fondo);   // v3.35: renglon de arriba de los letreros (bajo los segundos)
+    M5.Display.fillRect(0, yFranja, ancho, Y_BATERIA - yFranja, TFT_BLACK);
     if (aviso >= 10) {                                   // v3.29: ESPERA 5 a 1, para acomodarte
       char txt[12];
       snprintf(txt, sizeof(txt), "ESPERA %d", aviso - 10);
@@ -744,17 +755,30 @@ void pantallaTimer() {
       M5.Display.setCursor((M5.Display.width() - 14 * 6) / 2, 205);
       M5.Display.print("PRUEBA BATERIA");
     }
-    if (nombre) {                                        // v3.32: el nombre con el que lo encuentra el telefono
+    if (nombre) {                                        // v3.35: en listo, dos renglones con letra de 16 px (antes de 8)
+      M5.Display.setFont(&fonts::Font2);
       M5.Display.setTextSize(1);
-      M5.Display.setTextColor(TFT_LIGHTGREY, TFT_BLACK);
-      M5.Display.setCursor(4, yFranja + 2);              // v3.33: dos renglones: arriba el nombre...
-      M5.Display.print(bleNombre);
-      M5.Display.setCursor(4, yFranja + 12);             // ...y abajo el umbral de arranque,
+      M5.Display.setTextColor(TFT_WHITE, TFT_BLACK);
+      M5.Display.setCursor(3, Y_LETREROS + 1);           // arriba: el umbral de arranque,
       M5.Display.print("ARRANQUE ");
-      M5.Display.setTextColor(TFT_YELLOW, TFT_BLACK);    // en amarillo: se cambia en el aparato
+      M5.Display.setTextColor(TFT_YELLOW, TFT_BLACK);    // con el numero en amarillo: se cambia en el aparato
       M5.Display.printf("%.2f g", UMBRALES_ARRANQUE[iArranque]);
+      char renglon[40];                                  // abajo: el nombre del timer, una diagonal y la version del programa
+      snprintf(renglon, sizeof(renglon), "%s/v" VERSION_PRG, bleNombre);
+      M5.Display.setTextColor(TFT_WHITE, TFT_BLACK);
+      if (M5.Display.textWidth(renglon) <= ancho - 2) {  // TimerS3-XXXX/v3.35 mide 131 de 135 px
+        M5.Display.setCursor(2, yFranja + 2);
+        M5.Display.print(bleNombre);
+        M5.Display.setTextColor(TFT_LIGHTGREY, TFT_BLACK);
+        M5.Display.print("/v" VERSION_PRG);
+      } else {                                           // un nombre fijo mas largo: solo el nombre (en letra chica si no cabe)
+        if (M5.Display.textWidth(bleNombre) > ancho - 2) M5.Display.setFont(&fonts::Font0);
+        M5.Display.setCursor(2, yFranja + 2);
+        M5.Display.print(bleNombre);
+      }
+      M5.Display.setFont(&fonts::Font0);                 // regresa a la letra normal de todo lo demas
     }
-    if (telefono) M5.Display.fillCircle(M5.Display.width() - 6, yFranja + 11, 4, AZUL_BLE);   // v3.30
+    if (telefono) M5.Display.fillCircle(ancho - 6, nombre ? Y_LETREROS + 9 : yFranja + 11, 4, AZUL_BLE);   // v3.30; v3.35: en listo va en el renglon de arriba
     ultFranja = franja;
   }
   redibujar = false;
@@ -1016,7 +1040,7 @@ void setup() {
   int motivo = (int)esp_reset_reason();  // v3.30: por que arranco (4 = se trabo y se reinicio solo)
   int panicos = memoria.getInt("panicos", 0);
   if (motivo == (int)ESP_RST_PANIC) memoria.putInt("panicos", ++panicos);
-  Serial.printf("v3.34 BMI270 dir=0x%02X rapido=%d umbral=%.1f g sonido=%d salto=%d en %d ms etapa=%d s gan=%d%% arranque=%.2f g espera=%d s adelanto=%d ms ble=%s reset=%d panicos=%d\n",
+  Serial.printf("v" VERSION_PRG " BMI270 dir=0x%02X rapido=%d umbral=%.1f g sonido=%d salto=%d en %d ms etapa=%d s gan=%d%% arranque=%.2f g espera=%d s adelanto=%d ms ble=%s reset=%d panicos=%d\n",
                 bmi, imuRapido, UMBRALES_GOLPE[iUmbral], UMBRAL_SONIDO, SALTO_MIN, SUBIDA_MS,
                 TIEMPOS_ETAPA[iTiempo], GANANCIAS[iGanancia], UMBRALES_ARRANQUE[iArranque], (int)(ESPERA_MS / 1000), (int)ADELANTO_MS, bleNombre,
                 motivo, panicos);
