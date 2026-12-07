@@ -190,7 +190,7 @@
     <li><b>Prende el StickS3</b> (un clic al botón de encendido) como parte de tu entrada a la estación. La app se conecta sola y dice “conectado”. Si lo prendes y no lo usas, se apaga solo a los 5 minutos; un clic al botón de encendido lo vuelve a prender.</li>
     <li><b>Pica el botón azul:</b> suenan 3 bips y oyes <i>“Prepárate. Cinco segundos para que se arme el timer”</i>. Acomódate y quédate quieto.</li>
     <li>A los 5 s: 3 bips, números verdes y <i>“Armado. Ya puedes decirle listo al R. O.”</i></li>
-    <li>Cuando el RO da la salida, <b>mueve el rifle</b> hacia tu estación: ese movimiento arranca el tiempo y oyes <b>6 pitidos cortos</b>. Si no arranca, o arranca antes de tiempo, ajusta el <a href="#arranque">umbral de arranque</a>.</li>
+    <li>Cuando el RO da la salida, <b>mueve el rifle</b> hacia tu estación: ese movimiento arranca el tiempo y oyes <b>6 pitidos cortos</b>. El tiempo empieza con medio segundo ya corrido, para compensar lo que tardas en reaccionar. Si no arranca, o arranca antes de tiempo, ajusta el <a href="#arranque">umbral de arranque</a>.</li>
     <li>Te avisa <i>“sesenta”</i>, <i>“cuarenta y cinco”</i>, <i>“veinticinco”</i> y la cuenta <i>“diez, nueve… uno”</i>.</li>
     <li>En 0: <b>6 pitidos largos</b>. Ves tus tiros en la pantalla y <b>30 s después el StickS3 se apaga solo</b> (con el cable USB conectado no se apaga).</li>
     <li>Para la siguiente etapa, lo vuelves a prender y la app se conecta sola.</li>
@@ -223,7 +223,7 @@
     <li><b>Si no arranca</b> cuando te mueves, bájalo. <b>Si arranca solo</b> mientras esperas la salida, súbelo y quédate más quieto ya armado.</li>
     <li><b>Como referencia</b>, en una prueba con el aparato en la mano (6 de diciembre de 2026) marcó: quieto, de 0.07 a 0.11 g; caminando, de 0.22 a 0.24 g; bajando el rifle, 0.78 g. Montado en tu rifle puede marcar distinto: pruébalo en casa antes de un match.</li>
   </ul>
-  <p class="nota">Hasta la versión 3.32 este umbral era fijo en 1 g y un movimiento suave no lo arrancaba. Si ya tenías el programa, vuelve a cargarlo con el Paso 1, sin marcar <i>Erase device</i>.</p>
+  <p class="nota">Hasta la versión 3.32 este umbral era fijo en 1 g y un movimiento suave no lo arrancaba. Desde la versión 3.34, al arrancar (con el movimiento o a mano con el azul) el tiempo empieza con medio segundo ya corrido: los avisos y el final llegan medio segundo antes. Si ya tenías el programa, vuelve a cargarlo con el Paso 1, sin marcar <i>Erase device</i>.</p>
 
   <h2 id="pantallas">Pantallas del StickS3</h2>
   <p>Arriba van tus tiros y abajo los segundos que quedan. El color cubre toda la pantalla. Del tiro 11 en adelante el número parpadea, para avisarte que ya pasaste de 10.</p>
@@ -254,7 +254,7 @@
   <h2 id="preguntas">Preguntas y avisos</h2>
   <div class="aviso"><b>Es una versión beta.</b> El timer con voz es lo que creemos que ya funciona bien; el <b>contador de tiros todavía no se ajusta con tiros reales</b> ni se ha usado en un match. Úsalo primero en entrenamientos.</div>
   <ul>
-    <li><b>¿Lo puedo usar en un match?</b> El tiempo oficial es el del RO. El StickS3 es solo una referencia para ti, y arranca cuando mueves el rifle, un poco después de la salida del RO. Por eso va un poco atrasado: cuando oigas “uno”, el tiempo oficial pudo haber acabado. Pregunta al director de match antes de usarlo.</li>
+    <li><b>¿Lo puedo usar en un match?</b> El tiempo oficial es el del RO. El StickS3 es solo una referencia para ti, y arranca cuando mueves el rifle, un poco después de la salida del RO. Para compensarlo empieza con medio segundo ya corrido, pero si tardas más que eso en moverte va un poco atrasado: cuando oigas “uno”, el tiempo oficial pudo haber acabado. Pregunta al director de match antes de usarlo.</li>
     <li><b>¿Se pelea con mi Kestrel o mi app de balística?</b> No se ha probado todo junto en el mismo teléfono. Haz una etapa de prueba con todo conectado; si hay cortes, usa un teléfono para el timer y otro para la balística.</li>
     <li><b>¿Y si somos varios en la escuadra?</b> Cada timer tiene su nombre y cada app se queda con el suyo. La primera conexión hazla con solo tu timer prendido.</li>
     <li><b>¿Cuánto dura la batería del StickS3?</b> Con la pantalla prendida todo el tiempo duró 1 h 45 min (sin Bluetooth). Como se apaga solo después de cada etapa, en un match se usa mucho menos.</li>
@@ -265,17 +265,17 @@
   <h2 id="archivos">Archivos y código</h2>
   <table>
     <tr><th>Archivo</th><th>Qué es</th></tr>
-    <tr><td><code>PRS_Timer_Voz_v3_33.bin</code></td><td>El programa ya compilado, en un solo archivo (va en la dirección 0x0). Es el mismo programa que carga el botón del Paso 1, pero cargado a mano borra los ajustes guardados (tiempo de la etapa, umbral y ganancia).</td></tr>
-    <tr><td><code>PRS_Timer_Voz_v3_33.ino</code></td><td>El mismo programa, en código (C++ de Arduino), para quien lo quiera cambiar</td></tr>
+    <tr><td><code>PRS_Timer_Voz_v3_34.bin</code></td><td>El programa ya compilado, en un solo archivo (va en la dirección 0x0). Es el mismo programa que carga el botón del Paso 1, pero cargado a mano borra los ajustes guardados (tiempo de la etapa, umbral y ganancia).</td></tr>
+    <tr><td><code>PRS_Timer_Voz_v3_34.ino</code></td><td>El mismo programa, en código (C++ de Arduino), para quien lo quiera cambiar</td></tr>
     <tr><td><code>PRS_Timer_Voz_App_v1_2.apk</code></td><td>La app de Android, versión 1.2</td></tr>
-    <tr><td><code>PRS_Timer_Voz_Instructivo_v14.pdf</code></td><td>Este instructivo en PDF</td></tr>
+    <tr><td><code>PRS_Timer_Voz_Instructivo_v15.pdf</code></td><td>Este instructivo en PDF</td></tr>
   </table>
   <ul>
     <li><a href="https://drive.google.com/drive/folders/1an5J0CpKaEJ-mXKpKTHvsj7ES79j6TT6">Carpeta en Google Drive</a> (solo para descargar)</li>
     <li><a href="https://github.com/vicentemack/timer-voz">Código en GitHub</a> (programa, app y páginas)</li>
     <li>Dónde comprar el StickS3: <a href="https://www.amazon.com.mx/M5Stack-Official-M5StickS3-ESP32S3-desarrollo/dp/B0GWHN8HK3">Amazon México</a> · <a href="https://www.mercadolibre.com.mx/m5stack-m5sticks3-esp32-s3-portable-iot-development-kit/p/MLM2092221610">Mercado Libre</a> · AliExpress (búscalo como “M5StickS3”)</li>
   </ul>
-  <p class="nota">PRS Timer Voz · versión beta · programa 3.33 · 6 de diciembre de 2026</p>
+  <p class="nota">PRS Timer Voz · versión beta · programa 3.34 · 6 de diciembre de 2026</p>
 </main>
 </body>
 </html>
