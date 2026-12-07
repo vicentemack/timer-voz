@@ -14,11 +14,11 @@
 //    Al regresar al inicio los tiros quedan en 0 y espera otro clic para armarlo.
 //  - Umbral de arranque (v3.33): cuanto movimiento arranca el timer ya armado. En la pantalla
 //    del timer, en listo, dejar apretado el lateral 1 s lo baja 0.02 g: 0.20, 0.18, 0.16, 0.14,
-//    0.12 y 0.10 g (despues de 0.10 regresa a 0.20). Se ve abajo, en amarillo, debajo del
-//    nombre, y se queda guardado aunque lo apagues. De fabrica 0.20 g. De la v3.28 a la v3.32
-//    era fijo en 1 g, y bajar el rifle con suavidad no lo arrancaba. Medido por Vicente el
-//    6-dic-2026 con el aparato en la mano: quieto 0.07 a 0.11 g, caminando 0.22 a 0.24 g y
-//    bajando el rifle 0.78 g. Entre mas bajo, mas facil arranca solo si te mueves ya armado.
+//    0.12 y 0.10 g (despues de 0.10 regresa a 0.20). Se ve abajo de los segundos, en amarillo
+//    (desde la v3.35, arriba del nombre), y se queda guardado aunque lo apagues. De fabrica
+//    0.20 g. De la v3.28 a la v3.32 era fijo en 1 g, y un movimiento suave no lo arrancaba.
+//    Referencia de las pruebas del 6-dic-2026: quieto, como 0.03 a 0.08 g; moviendote hacia
+//    el prop, entre 0.10 y 0.15 g. Entre mas bajo, mas facil arranca solo si te mueves ya armado.
 //    Los primeros 0.2 s despues de los 3 bips de armado no cuentan, para que el propio bip
 //    no lo arranque. El umbral de golpe para contar tiros (1 a 10 g) es otro y no cambia.
 //  - Adelanto (v3.34): al arrancar, por movimiento o a mano con el azul, el tiempo empieza con
