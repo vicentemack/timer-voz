@@ -805,17 +805,19 @@ void colorTexto(uint16_t c) { M5.Display.setTextColor(c, TFT_BLACK); }   // pant
 
 void pantallaNombre() {                    // v3.36: al prenderlo, el nombre del timer, la version y el aviso (3 s)
   int ancho = M5.Display.width();
-  const char* lineas[5] = {"PRS Timer Voz", bleNombre, "v" VERSION_PRG, "Revisa que la app", "diga este nombre"};
-  const uint16_t colores[5] = {TFT_WHITE, TFT_YELLOW, TFT_LIGHTGREY, TFT_WHITE, TFT_WHITE};
-  const int y[5] = {52, 76, 100, 146, 166};          // el aviso, separado abajo del nombre y la version
-  M5.Display.setTextSize(1);
+  const char* lineas[5] = {"PRS Timer Voz", "v" VERSION_PRG, bleNombre, "Revisa que la app", "diga este nombre"};
+  const uint16_t colores[5] = {TFT_WHITE, TFT_LIGHTGREY, TFT_YELLOW, TFT_WHITE, TFT_WHITE};
+  const int y[5] = {52, 76, 118, 150, 170};          // arriba titulo y version; abajo el nombre junto al aviso
   for (int i = 0; i < 5; i++) {
     M5.Display.setFont(&fonts::Font2);                   // la misma letra de 16 px de los letreros de listo
-    if (M5.Display.textWidth(lineas[i]) > ancho) M5.Display.setFont(&fonts::Font0);   // un nombre fijo muy largo
+    M5.Display.setTextSize(i == 2 ? 1.5f : 1.0f);        // el nombre 1.5 veces mas grande (24 px; 130 de 135 px)
+    if (M5.Display.textWidth(lineas[i]) > ancho) M5.Display.setTextSize(1.0f);   // un nombre fijo mas largo:
+    if (M5.Display.textWidth(lineas[i]) > ancho) M5.Display.setFont(&fonts::Font0);   // mas chico
     M5.Display.setTextColor(colores[i], TFT_BLACK);
     M5.Display.setCursor((ancho - M5.Display.textWidth(lineas[i])) / 2, y[i]);
     M5.Display.print(lineas[i]);
   }
+  M5.Display.setTextSize(1);
   M5.Display.setFont(&fonts::Font0);                     // regresa a la letra normal de todo lo demas
 }
 
