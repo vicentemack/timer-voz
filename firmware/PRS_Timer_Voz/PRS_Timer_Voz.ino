@@ -21,7 +21,7 @@
 //    Referencia de las pruebas del 6-dic-2026: quieto, como 0.03 a 0.08 g; moviendote hacia
 //    el prop, entre 0.10 y 0.15 g. Entre mas bajo, mas facil arranca solo si te mueves ya armado.
 //    Los primeros 0.2 s despues de los 3 bips de armado no cuentan, para que el propio bip
-//    no lo arranque. El umbral de golpe para contar tiros (1 a 5 g desde la v3.36) es otro.
+//    no lo arranque. El umbral de golpe para contar tiros (0.5 a 5 g desde la v3.36) es otro.
 //  - Adelanto (v3.34): al arrancar, por movimiento o a mano con el azul, el tiempo empieza con
 //    un cuarto de segundo ya corrido (104.75 en vez de 105; v3.36, antes medio segundo), para
 //    compensar lo que tardas en reaccionar al bip del RO. Los avisos y el final llegan ese
@@ -36,7 +36,7 @@
 //    Compilado con M5Unified 0.3.1 y M5GFX 0.3.1 (hasta la v3.35, 0.3.0).
 //    Espera antes de armarse de 5, 10 o 15 s (antes fija en 5 s): en la pantalla del timer, en
 //    listo, dejar apretado el azul 1.5 s la cambia (despues de 15 regresa a 5); se ve abajo, en
-//    amarillo, y se queda guardada aunque lo apagues. Umbral de golpe de 1 a 5 g de medio en
+//    amarillo, y se queda guardada aunque lo apagues. Umbral de golpe de 0.5 a 5 g de medio en
 //    medio (antes de 1 a 10 g de 1 en 1). Adelanto de un cuarto de segundo (antes medio).
 //    Al telefono le avisa LISTO con la espera de 5 s, y LISTO10 o LISTO15 con la de 10 o 15 s:
 //    la app 1.2 no dice nada con esos (su frase dice "cinco segundos"); la 1.3 dice su frase
@@ -74,7 +74,7 @@
 //  - Dejar apretado el azul 1.5 s cambia el tiempo de la etapa entre 105 y 120 s
 //    (solo si el timer no esta corriendo).
 //  - Dejar apretado el lateral 1 s sube el umbral de golpe medio g
-//    (1, 1.5, 2 ... 5; despues de 5 regresa a 1; v3.36, antes de 1 a 10 g de 1 en 1).
+//    (0.5, 1, 1.5 ... 5; despues de 5 regresa a 0.5; v3.36, antes de 1 a 10 g de 1 en 1).
 //  - Triple clic al azul (con el timer parado) pregunta BORRAR REGISTRO?: un clic al
 //    lateral lo borra; el azul o 5 s sin tocar nada lo cancelan.
 //  - En amarillo (v3.24), lo que se cambia en el aparato: el umbral de golpe (g),
@@ -192,9 +192,9 @@ const int      UMBRAL_SONIDO    = 30000;    // pico del microfono interno (tope 
 const int      SUBIDA_MS        = 2;        // el brinco debe pasar en menos de esto...
 const int      ANTES_MS         = 10;       // ...comparado con lo mas alto de estos ms de antes
 const int      SALTO_MIN        = 10000;    // brinco minimo: lo que cruza menos lo de antes
-const float    UMBRALES_GOLPE[] = {1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0};  // en g, de medio en medio (v3.36; antes de 1 a 10 g de 1 en 1)
-const int      N_UMBRALES       = 9;
-const int      UMBRAL_FABRICA   = 6;        // 4 g, si nunca se ha cambiado
+const float    UMBRALES_GOLPE[] = {0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0};  // en g, de medio en medio (v3.36; antes de 1 a 10 g de 1 en 1)
+const int      N_UMBRALES       = 10;
+const int      UMBRAL_FABRICA   = 7;        // 4 g, si nunca se ha cambiado
 int            iUmbral          = UMBRAL_FABRICA;
 const int      VENTANA_MS       = 50;
 const int      TIEMPO_MUERTO    = 300;
@@ -957,7 +957,7 @@ void manejarBotones() {
   }
   if (M5.BtnB.wasClicked()) cambiarPantalla();                    // lateral: cambia de pantalla
   if (modoPrueba && M5.BtnB.wasHold()) {                          // lateral 1 s (solo en prueba): sube medio g
-    iUmbral = (iUmbral + 1) % N_UMBRALES;                         // despues de 5 g regresa a 1 g (v3.36)
+    iUmbral = (iUmbral + 1) % N_UMBRALES;                         // despues de 5 g regresa a 0.5 g (v3.36)
     memoria.putInt("umbral_dg", decimasDeG(iUmbral));             // se queda guardado al apagar
     Serial.printf("UMBRAL %.1f g guardado\n", UMBRALES_GOLPE[iUmbral]);
   }
