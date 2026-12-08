@@ -47,6 +47,7 @@ import java.util.UUID;
  * a prender) y dice los avisos por los audifonos, aunque la pantalla este apagada.
  * Protocolo del timer v3.31 y v3.32 (Bluetooth de bajo consumo). App 1.1 (desde la 1.2 se llama PRS Timer Voz): la primera vez
  * se queda con el primer timer que encuentra y despues solo se conecta a ese.
+ * App 1.3 (timer v3.36): LISTO10 y LISTO15 (espera de 10 o 15 s) dicen la misma frase que LISTO.
  */
 public class TimerService extends Service {
     static final UUID SERVICIO = UUID.fromString("6f3c0001-5b1a-4c7e-9d2a-3e1f5a7b9c10");
@@ -61,7 +62,7 @@ public class TimerService extends Service {
     static final Map<String, String> FRASES = new HashMap<>();
 
     static {
-        FRASES.put("LISTO", "Prepárate. Cinco segundos para que se arme el táimer");
+        FRASES.put("LISTO", "Acomódate de frente a tu primer blanco y quédate quieto. Ya se va a armar");   // 1.3 (hasta la 1.2: "Prepárate. Cinco segundos para que se arme el táimer")
         FRASES.put("ARMADO", "Armado. Ya puedes decirle listo al erre o");
         FRASES.put("Q60", "sesenta");
         FRASES.put("Q45", "cuarenta y cinco");
@@ -410,6 +411,7 @@ public class TimerService extends Service {
         }
         anotar(m);
         String clave = m.split(",")[0];
+        if (clave.startsWith("LISTO")) clave = "LISTO";   // 1.3: LISTO10 y LISTO15 (timer v3.36, espera de 10 o 15 s)
         String frase = FRASES.get(clave);
         if (frase != null) {
             voz.decir(frase);
@@ -451,7 +453,7 @@ public class TimerService extends Service {
         h.removeCallbacksAndMessages(PRUEBA);
         voz.callar();
         long t = 300;
-        t = paso(t, () -> voz.decir(FRASES.get("LISTO")), 3800);
+        t = paso(t, () -> voz.decir(FRASES.get("LISTO")), 5000);   // 1.3: la frase es mas larga (antes 3800)
         t = paso(t, () -> voz.decir(FRASES.get("ARMADO")), 3500);
         t = paso(t, () -> voz.pitidos(6, 120, 120), 2300);
         t = paso(t, () -> voz.decir("sesenta"), 1500);

@@ -28,7 +28,7 @@ jobs:
             arduino-cli core update-index
             arduino-cli core install m5stack:esp32@3.3.10 || arduino-cli core install m5stack:esp32
             arduino-cli lib update-index
-            arduino-cli lib install "M5Unified@0.3.0" "M5GFX@0.3.0" "M5PM1@1.0.7"
+            arduino-cli lib install "M5Unified@0.3.1" "M5GFX@0.3.1" "M5PM1@1.0.7"
             arduino-cli core list
             arduino-cli lib list
           } 2>&1 | tee preparar.log

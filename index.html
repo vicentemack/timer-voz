@@ -102,8 +102,8 @@
   <section class="caja">
     <h2>Qué dice en tus audífonos</h2>
     <dl class="guia">
-      <dt>Al picar el azul</dt><dd>“Prepárate. Cinco segundos para que se arme el timer”</dd>
-      <dt>A los 5 segundos</dt><dd>“Armado. Ya puedes decirle listo al R. O.”</dd>
+      <dt>Al picar el azul</dt><dd>“Acomódate de frente a tu primer blanco y quédate quieto. Ya se va a armar”</dd>
+      <dt>Al acabarse la espera</dt><dd>“Armado. Ya puedes decirle listo al R. O.”</dd>
       <dt>Al arrancar el tiempo</dt><dd>6 pitidos cortos</dd>
       <dt>Quedan 60, 45 y 25 s</dt><dd>“sesenta”, “cuarenta y cinco”, “veinticinco”</dd>
       <dt>Últimos 10 s</dt><dd>“diez, nueve, ocho… uno” (con el timer v3.31)</dd>
@@ -136,13 +136,14 @@
 
 <script>
 'use strict';
-// Protocolo del timer StickS3 v3.31 (Bluetooth de bajo consumo).
+// Protocolo del timer StickS3 v3.31 (Bluetooth de bajo consumo). Desde la v3.36, LISTO10 y LISTO15
+// (espera de 10 o 15 s) dicen lo mismo que LISTO.
 const SERVICIO = '6f3c0001-5b1a-4c7e-9d2a-3e1f5a7b9c10';
 const AVISOS = '6f3c0002-5b1a-4c7e-9d2a-3e1f5a7b9c10';
 const NOMBRE = 'TimerS3';
 // Lo que dice por los audífonos (se escribe como se pronuncia: "táimer", "erre o").
 const FRASES = {
-  LISTO: 'Prepárate. Cinco segundos para que se arme el táimer',
+  LISTO: 'Acomódate de frente a tu primer blanco y quédate quieto. Ya se va a armar',
   ARMADO: 'Armado. Ya puedes decirle listo al erre o',
   Q60: 'sesenta',
   Q45: 'cuarenta y cinco',
@@ -337,7 +338,7 @@ function alRecibir(evento) {
   if (texto.startsWith('S,')) { mostrarEstado(texto); return; }
   anotar(texto);
   const partes = texto.split(',');
-  const clave = partes[0];
+  const clave = partes[0].startsWith('LISTO') ? 'LISTO' : partes[0];   // v3.36: LISTO10 y LISTO15
   if (FRASES[clave]) hablar(FRASES[clave]);
   else if (clave === 'INICIO') { callar(); pitidos(6, CORTO); }   // arrancó el tiempo
   else if (clave === 'FIN') { callar(); pitidos(6, LARGO); }      // se acabó el tiempo

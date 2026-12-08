@@ -68,8 +68,8 @@ public class MainActivity extends Activity {
         col.addView(boton("Quitar el ahorro de batería a esta app",
                 v -> startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))), margen());
 
-        col.addView(texto("Qué dice: al picar el azul, “Prepárate. Cinco segundos para que se arme el timer”; "
-                + "a los 5 s, “Armado. Ya puedes decirle listo al R. O.”; al arrancar, 6 pitidos cortos; "
+        col.addView(texto("Qué dice: al picar el azul, “Acomódate de frente a tu primer blanco y quédate quieto. Ya se va a armar”; "
+                + "al acabarse la espera, “Armado. Ya puedes decirle listo al R. O.”; al arrancar, 6 pitidos cortos; "
                 + "“sesenta”, “cuarenta y cinco” y “veinticinco”; la cuenta de diez a uno; y en 0, 6 pitidos largos. "
                 + "Funciona con la pantalla apagada: deja la app conectada. Cuando vuelves a prender el timer, se conecta solo. "
                 + "La primera vez, prende solo tu timer: la app se queda con él (su nombre sale abajo en la pantalla del timer).",
