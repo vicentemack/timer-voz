@@ -63,7 +63,8 @@
     .fotos { gap: 8px; } .fotos figure img { max-width: 145px; }
     h2 { margin-top: 24px; }
     table { break-inside: auto; } tr { break-inside: avoid; }
-    .pantallas { grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .pantallas { grid-template-columns: repeat(8, 1fr); gap: 7px; }
+    #archivos { break-before: page; }
     figcaption { font-size: 10px; }
   }
 </style>
@@ -105,7 +106,7 @@
         <li><b>Cuenta tus tiros</b> (en prueba): cuenta un tiro válido cuando hay un sonido fuerte que sube de golpe, como un disparo y no como una plática, y además se siente el retroceso del rifle, los dos dentro de 50 milisegundos.</li>
         <li><b>Lleva el tiempo</b> de la etapa (105 o 120 s) con color en toda la pantalla: verde, amarillo y rojo. Si tu etapa es de otro tiempo (por ejemplo, 90 s), hay que programarlo.</li>
         <li><b>Arranca solo:</b> esperas inmóvil, y cuando el RO da la salida y mueves el rifle hacia tu estación, empieza el tiempo. Qué tanto movimiento hace falta lo ajustas tú en el aparato.</li>
-        <li><b>Te habla en los audífonos</b> por Bluetooth: “prepárate”, “armado”, 60, 45, 25 y la cuenta del 10 al 1.</li>
+        <li><b>Te habla en los audífonos</b> por Bluetooth: “acomódate”, “armado”, 60, 45, 25 y la cuenta del 10 al 1.</li>
         <li><b>Se apaga solo</b> 30 segundos después de terminar la etapa, o 5 minutos después de prenderlo si no lo usas. La app se vuelve a conectar sola cuando lo prendes.</li>
       </ul>
       <p class="nota">La imagen de la app es una ilustración; en tu teléfono se ve parecida.</p>
@@ -144,7 +145,8 @@
     </li>
     <li>Espera a que diga <b>Installation complete!</b> (un par de minutos) y pica <b>Next</b>.</li>
     <li>Si la pantalla del StickS3 se queda negra, dale <b>doble clic</b> al botón de encendido para apagarlo y <b>un clic</b> para prenderlo. Debe mostrar <b>0</b> arriba y <b>105</b> abajo, en blanco.</li>
-    <li>Abajo de los segundos salen dos renglones. El de arriba es el umbral de arranque: <code>ARRANQUE 0.20 g</code>. El de abajo es el <b>nombre de tu timer</b>, una diagonal y la versión del programa (por ejemplo <code>TimerS3-7C2A/v3.35</code>). Cada aparato tiene su nombre; si dice <code>v3.35</code>, ya traes esta versión.</li>
+    <li>Al prenderlo, durante 3 segundos sale el <b>nombre de tu timer</b> en amarillo (por ejemplo <code>TimerS3-7C2A</code>) y arriba la versión del programa: si dice <code>v3.36</code>, ya traes esta versión. Cada aparato tiene su nombre.</li>
+    <li>Luego, abajo de los segundos, salen dos renglones: el umbral de arranque (<code>ARRANQUE 0.14 g</code>) y la espera para acomodarte (<code>ESPERA 5 s</code>), con la versión a la derecha. Si ya tenías el programa y no marcaste <i>Erase device</i>, salen los valores que habías escogido.</li>
   </ol>
   <div class="botones no-impreso">
     <esp-web-install-button manifest="manifest.json">
@@ -172,7 +174,7 @@
     <li>Toca <b>Instalar</b>. Si Play Protect avisa que no conoce la app (porque no viene de la Play Store), puedes dejar que la analice o tocar <b>Más detalles → Instalar de todas formas</b>.</li>
     <li>Abre <b>PRS Timer Voz</b> y toca <b>Conectar con el timer</b>. Permite <b>Dispositivos cercanos</b> y las notificaciones. En Android 8 a 11, en lugar de Dispositivos cercanos te pide <b>Ubicación</b>: acéptala y deja prendida la ubicación del teléfono, porque sin ella no encuentra el timer.</li>
     <li>Toca <b>Quitar el ahorro de batería a esta app</b> y quítaselo, para que el teléfono no la cierre.</li>
-    <li><b>La primera vez, prende solo tu timer.</b> La app se conecta, dice “conectado” y se queda con él: en <b>Tu timer</b> sale el mismo nombre que ves abajo en la pantalla del StickS3 (lo que va antes de la diagonal). En el StickS3 aparece un <b>punto azul</b>.</li>
+    <li><b>La primera vez, prende solo tu timer.</b> La app se conecta, dice “conectado” y se queda con él: arriba dice <b>Conectado a</b> y en <b>Tu timer</b> sale el mismo nombre que ves en amarillo al prender el StickS3. En el StickS3 aparece un <b>punto azul</b>.</li>
   </ol>
   <p class="nota">Si un día quieres usar otro timer, toca <b>Cambiar de timer</b> con solo ese timer prendido.</p>
   <h3>Así se ve (fotos de una instalación real)</h3>
@@ -187,10 +189,10 @@
 
   <h2 id="uso">Cómo se usa en la estación</h2>
   <ol>
-    <li><b>Prende el StickS3</b> (un clic al botón de encendido) como parte de tu entrada a la estación. La app se conecta sola y dice “conectado”. Si lo prendes y no lo usas, se apaga solo a los 5 minutos; un clic al botón de encendido lo vuelve a prender.</li>
-    <li><b>Pica el botón azul:</b> suenan 3 bips y oyes <i>“Prepárate. Cinco segundos para que se arme el timer”</i>. Acomódate y quédate quieto.</li>
-    <li>A los 5 s: 3 bips, números verdes y <i>“Armado. Ya puedes decirle listo al R. O.”</i></li>
-    <li>Cuando el RO da la salida, <b>mueve el rifle</b> hacia tu estación: ese movimiento arranca el tiempo y oyes <b>6 pitidos cortos</b>. El tiempo empieza con medio segundo ya corrido, para compensar lo que tardas en reaccionar. Si no arranca, o arranca antes de tiempo, ajusta el <a href="#arranque">umbral de arranque</a>.</li>
+    <li><b>Prende el StickS3</b> (un clic al botón de encendido) como parte de tu entrada a la estación. La app se conecta sola y dice “conectado”; revisa que diga el nombre que sale en amarillo al prenderlo. Si lo prendes y no lo usas, se apaga solo a los 5 minutos; un clic al botón de encendido lo vuelve a prender.</li>
+    <li><b>Pica el botón azul:</b> suenan 3 bips, oyes <i>“Acomódate de frente a tu primer blanco y quédate quieto. Ya se va a armar”</i> y abajo cuenta la <b>ESPERA</b> (5, 10 o 15 s, la que <a href="#espera">escogiste</a>). Mientras cuenta, moverte no arranca el tiempo.</li>
+    <li>Al acabarse la espera: 3 bips, números verdes y <i>“Armado. Ya puedes decirle listo al R. O.”</i></li>
+    <li>Cuando el RO da la salida, <b>mueve el rifle</b> hacia tu estación: ese movimiento arranca el tiempo y oyes <b>6 pitidos cortos</b>. El tiempo empieza con un cuarto de segundo ya corrido, para compensar lo que tardas en reaccionar. Si no arranca, o arranca antes de tiempo, ajusta el <a href="#arranque">umbral de arranque</a>.</li>
     <li>Te avisa <i>“sesenta”</i>, <i>“cuarenta y cinco”</i>, <i>“veinticinco”</i> y la cuenta <i>“diez, nueve… uno”</i>.</li>
     <li>En 0: <b>6 pitidos largos</b>. Ves tus tiros en la pantalla y <b>30 s después el StickS3 se apaga solo</b> (con el cable USB conectado no se apaga).</li>
     <li>Para la siguiente etapa, lo vuelves a prender y la app se conecta sola.</li>
@@ -198,8 +200,8 @@
   <table>
     <tr><th>Momento</th><th>Qué oyes en los audífonos</th></tr>
     <tr><td>Al conectarse</td><td>“conectado”</td></tr>
-    <tr><td>Al picar el azul</td><td>“Prepárate. Cinco segundos para que se arme el timer”</td></tr>
-    <tr><td>A los 5 s</td><td>“Armado. Ya puedes decirle listo al R. O.”</td></tr>
+    <tr><td>Al picar el azul</td><td>“Acomódate de frente a tu primer blanco y quédate quieto. Ya se va a armar”</td></tr>
+    <tr><td>Al acabarse la espera</td><td>“Armado. Ya puedes decirle listo al R. O.”</td></tr>
     <tr><td>Al arrancar el tiempo</td><td>6 pitidos cortos</td></tr>
     <tr><td>Quedan 60, 45 y 25 s</td><td>“sesenta”, “cuarenta y cinco”, “veinticinco”</td></tr>
     <tr><td>Últimos 10 s</td><td>“diez, nueve, ocho… uno”</td></tr>
@@ -210,33 +212,47 @@
   <h3>Botones del StickS3</h3>
   <table>
     <tr><th>Botón</th><th>Qué hace</th></tr>
-    <tr><td>Azul (al frente)</td><td>Un clic: arma el timer (o lo arranca a mano si ya está armado). Apretado 1.5 s: lo regresa al inicio. En 0, un clic regresa al inicio.</td></tr>
-    <tr><td>Lateral</td><td>Un clic: pasa a la pantalla de prueba (para calibrar) y de regreso. En la pantalla del timer, antes de picar el azul, apretado 1 s: baja el umbral de arranque (ver abajo). En la pantalla de prueba, el azul apretado 1.5 s cambia la etapa entre 105 y 120 s; se queda guardado.</td></tr>
+    <tr><td>Azul (al frente)</td><td>Un clic: arma el timer (o lo arranca a mano si ya está armado). Antes de armarlo, apretado 1.5 s: cambia la <a href="#espera">espera</a> (5, 10 o 15 s). Armado o corriendo, apretado 1.5 s: lo regresa al inicio. En 0, un clic regresa al inicio.</td></tr>
+    <tr><td>Lateral</td><td>Un clic: pasa a la pantalla de prueba (para calibrar) y de regreso. En la pantalla del timer, antes de picar el azul, apretado 1 s: baja el umbral de arranque (ver abajo). En la pantalla de prueba, el lateral apretado 1 s cambia el <a href="#golpe">golpe</a> para contar tiros y el azul apretado 1.5 s cambia la etapa entre 105 y 120 s. Todo se queda guardado.</td></tr>
     <tr><td>Encendido</td><td>Un clic: lo prende (o lo reinicia si está prendido). Doble clic: lo apaga.</td></tr>
   </table>
 
   <h3 id="arranque">Umbral de arranque: qué tanto movimiento arranca el tiempo</h3>
-  <p>Ya armado, el tiempo arranca con el primer movimiento que llegue al umbral de arranque. Viene en <b>0.20 g</b> y tiene seis pasos: <b>0.20, 0.18, 0.16, 0.14, 0.12 y 0.10 g</b>. Entre más bajo el número, menos movimiento hace falta.</p>
+  <p>Ya armado, el tiempo arranca con el primer movimiento que llegue al umbral de arranque. Viene en <b>0.14 g</b> y tiene seis pasos: <b>0.20, 0.18, 0.16, 0.14, 0.12 y 0.10 g</b>. Entre más bajo el número, menos movimiento hace falta.</p>
   <ul>
     <li><b>Para cambiarlo:</b> en la pantalla del timer, antes de picar el azul (números blancos), deja apretado el botón <b>lateral 1 segundo</b>. Cada vez baja 0.02 g; después de 0.10 regresa a 0.20. Se queda guardado aunque lo apagues.</li>
-    <li><b>Dónde se ve:</b> abajo de los segundos, arriba del nombre del timer: <code>ARRANQUE 0.20 g</code>, con el número en amarillo.</li>
+    <li><b>Dónde se ve:</b> abajo de los segundos: <code>ARRANQUE 0.14 g</code>, con el número en amarillo.</li>
     <li><b>Si no arranca</b> cuando te mueves, bájalo. <b>Si arranca solo</b> mientras esperas la salida, súbelo y quédate más quieto ya armado.</li>
     <li><b>Como referencia</b>, en las pruebas (6 de diciembre de 2026) el aparato marcó: quieto, como 0.03 a 0.08 g; moviéndote hacia el prop, entre 0.10 y 0.15 g. Montado en tu rifle puede marcar distinto: pruébalo en casa antes de un match.</li>
   </ul>
-  <p class="nota">Hasta la versión 3.32 este umbral era fijo en 1 g y un movimiento suave no lo arrancaba. Desde la versión 3.34, al arrancar (con el movimiento o a mano con el azul) el tiempo empieza con medio segundo ya corrido: los avisos y el final llegan medio segundo antes. Desde la versión 3.35, el umbral de arranque y el nombre del timer salen con letra del doble de tamaño, y junto al nombre va la versión del programa. Si ya tenías el programa, vuelve a cargarlo con el Paso 1, sin marcar <i>Erase device</i>.</p>
+  <p class="nota">Hasta la versión 3.32 este umbral era fijo en 1 g y un movimiento suave no lo arrancaba. Desde la 3.34, al arrancar (con el movimiento o a mano con el azul) el tiempo empieza ya corrido, para compensar lo que tardas en reaccionar: en la 3.36 bajó de medio segundo a un cuarto de segundo, y los avisos y el final llegan ese cuarto de segundo antes. Desde la 3.36 el umbral viene en 0.14 g (antes 0.20 g), la espera se escoge y el nombre del timer sale al prenderlo. Si ya tenías el programa, vuelve a cargarlo con el Paso 1, sin marcar <i>Erase device</i>, y se quedan tus ajustes.</p>
+
+  <h3 id="espera">Espera: los segundos para acomodarte antes de que se arme</h3>
+  <p>Al picar el azul, el timer te da unos segundos para acomodarte; mientras cuenta la ESPERA, moverte no arranca el tiempo. Viene en <b>5 s</b> y puedes escoger <b>5, 10 o 15 s</b>: por ejemplo, 10 o 15 si lo armas desde abajo y luego subes a tu posición.</p>
+  <ul>
+    <li><b>Para cambiarla:</b> en la pantalla del timer, antes de picar el azul (números blancos), deja apretado el botón <b>azul 1.5 segundos</b>: pasa a 10, a 15 y regresa a 5. Se queda guardada aunque lo apagues.</li>
+    <li><b>Dónde se ve:</b> abajo del arranque: <code>ESPERA 5 s</code>, con el número en amarillo.</li>
+  </ul>
+
+  <h3 id="golpe">Golpe para contar tiros (en prueba)</h3>
+  <p>Un tiro cuenta cuando el sonido brinca de golpe y, al mismo tiempo, el aparato siente un golpe arriba de este umbral. Viene en <b>4 g</b> y va de <b>0.5 a 5 g</b>, de medio en medio. Entre más bajo, más fácil cuenta un tiro, pero también un golpe al acomodar el rifle si coincide con un ruido seco.</p>
+  <ul>
+    <li><b>Para cambiarlo:</b> en la pantalla de prueba, deja apretado el botón <b>lateral 1 segundo</b>: sube medio g; después de 5 regresa a 0.5. Se ve en amarillo y se queda guardado.</li>
+  </ul>
 
   <h2 id="pantallas">Pantallas del StickS3</h2>
   <p>Arriba van tus tiros y abajo los segundos que quedan. El color cubre toda la pantalla. Del tiro 11 en adelante el número parpadea, para avisarte que ya pasaste de 10.</p>
   <div class="pantallas">
-    <figure><img src="img/stick-listo.png" alt="Listo: 0 tiros, 105 s, umbral de arranque, nombre del timer con la versión del programa y punto azul"><figcaption><b>Listo.</b> Abajo, el umbral de arranque y el nombre con la versión; el punto azul es el teléfono conectado</figcaption></figure>
-    <figure><img src="img/stick-espera.png" alt="Espera de 5 segundos"><figcaption><b>Espera 5 a 1.</b> Acomódate</figcaption></figure>
+    <figure><img src="img/stick-nombre.png" alt="Al prender: PRS Timer Voz, la versión, el nombre del timer en amarillo y el aviso Revisa que la app diga este nombre"><figcaption><b>Al prender</b> (3 s). El nombre de tu timer y la versión</figcaption></figure>
+    <figure><img src="img/stick-listo.png" alt="Listo: 0 tiros, 105 s, umbral de arranque, espera de 5 segundos con la versión y punto azul"><figcaption><b>Listo.</b> Abajo, el arranque y la espera con la versión; el punto azul es el teléfono conectado</figcaption></figure>
+    <figure><img src="img/stick-espera.png" alt="Espera, contando los segundos"><figcaption><b>Espera.</b> Cuenta desde 5, 10 o 15: acomódate</figcaption></figure>
     <figure><img src="img/stick-armado.png" alt="Armado en verde"><figcaption><b>Armado.</b> Arranca al mover el rifle</figcaption></figure>
     <figure><img src="img/stick-verde.png" alt="Verde los primeros 60 segundos"><figcaption><b>Verde:</b> primeros 60 s</figcaption></figure>
     <figure><img src="img/stick-amarillo.png" alt="Amarillo hasta que quedan 15 segundos"><figcaption><b>Amarillo:</b> hasta que quedan 15 s (parpadea)</figcaption></figure>
     <figure><img src="img/stick-rojo.png" alt="Rojo los ultimos 15 segundos"><figcaption><b>Rojo:</b> últimos 15 s (parpadea)</figcaption></figure>
     <figure><img src="img/stick-fin.png" alt="Fin en 0"><figcaption><b>En 0.</b> Se apaga 30 s después</figcaption></figure>
   </div>
-  <p class="nota">Los dibujos son aproximados; el nombre <code>TimerS3-7C2A</code> es un ejemplo y <code>v3.35</code> es la versión del programa. Desde el minuto, en amarillo y rojo, los colores se invierten cada medio segundo.</p>
+  <p class="nota">Los dibujos son aproximados; el nombre <code>TimerS3-7C2A</code> es un ejemplo y <code>v3.36</code> es la versión del programa. Desde el minuto, en amarillo y rojo, los colores se invierten cada medio segundo.</p>
 
   <h3>La app</h3>
   <ul>
@@ -254,9 +270,9 @@
   <h2 id="preguntas">Preguntas y avisos</h2>
   <div class="aviso"><b>Es una versión beta.</b> El timer con voz es lo que creemos que ya funciona bien; el <b>contador de tiros todavía no se ajusta con tiros reales</b> ni se ha usado en un match. Úsalo primero en entrenamientos.</div>
   <ul>
-    <li><b>¿Lo puedo usar en un match?</b> El tiempo oficial es el del RO. El StickS3 es solo una referencia para ti, y arranca cuando mueves el rifle, un poco después de la salida del RO. Para compensarlo empieza con medio segundo ya corrido, pero si tardas más que eso en moverte va un poco atrasado: cuando oigas “uno”, el tiempo oficial pudo haber acabado. Pregunta al director de match antes de usarlo.</li>
+    <li><b>¿Lo puedo usar en un match?</b> El tiempo oficial es el del RO. El StickS3 es solo una referencia para ti, y arranca cuando mueves el rifle, un poco después de la salida del RO. Para compensarlo empieza con un cuarto de segundo ya corrido, pero si tardas más que eso en moverte va un poco atrasado: cuando oigas “uno”, el tiempo oficial pudo haber acabado. Pregunta al director de match antes de usarlo.</li>
     <li><b>¿Se pelea con mi Kestrel o mi app de balística?</b> No se ha probado todo junto en el mismo teléfono. Haz una etapa de prueba con todo conectado; si hay cortes, usa un teléfono para el timer y otro para la balística.</li>
-    <li><b>¿Y si somos varios en la escuadra?</b> Cada timer tiene su nombre y cada app se queda con el suyo. La primera conexión hazla con solo tu timer prendido.</li>
+    <li><b>¿Y si somos varios en la escuadra?</b> Cada timer tiene su nombre y cada app se queda con el suyo. La primera conexión hazla con solo tu timer prendido, y al prenderlo revisa que la app diga el nombre que sale en amarillo.</li>
     <li><b>¿Cuánto dura la batería del StickS3?</b> Con la pantalla prendida todo el tiempo duró 1 h 45 min (sin Bluetooth). Como se apaga solo después de cada etapa, en un match se usa mucho menos.</li>
     <li><b>¿iPhone?</b> No: la app es solo para Android.</li>
     <li><b>¿Puedo cambiar las frases o los segundos?</b> Sí. El código es público (abajo). Con Claude u otra IA le puedes pedir, con tus palabras, que avise a los 65 s o que diga otra frase.</li>
@@ -265,17 +281,17 @@
   <h2 id="archivos">Archivos y código</h2>
   <table>
     <tr><th>Archivo</th><th>Qué es</th></tr>
-    <tr><td><code>PRS_Timer_Voz_v3_35.bin</code></td><td>El programa ya compilado, en un solo archivo (va en la dirección 0x0). Es el mismo programa que carga el botón del Paso 1, pero cargado a mano borra los ajustes guardados (tiempo de la etapa, umbral y ganancia).</td></tr>
-    <tr><td><code>PRS_Timer_Voz_v3_35.ino</code></td><td>El mismo programa, en código (C++ de Arduino), para quien lo quiera cambiar</td></tr>
-    <tr><td><code>PRS_Timer_Voz_App_v1_2.apk</code></td><td>La app de Android, versión 1.2</td></tr>
-    <tr><td><code>PRS_Timer_Voz_Instructivo_v17.pdf</code></td><td>Este instructivo en PDF</td></tr>
+    <tr><td><code>PRS_Timer_Voz_v3_36.bin</code></td><td>El programa ya compilado, en un solo archivo (va en la dirección 0x0). Es el mismo programa que carga el botón del Paso 1, pero cargado a mano borra los ajustes guardados (tiempo de la etapa, umbrales, espera y ganancia).</td></tr>
+    <tr><td><code>PRS_Timer_Voz_v3_36.ino</code></td><td>El mismo programa, en código (C++ de Arduino), para quien lo quiera cambiar</td></tr>
+    <tr><td><code>PRS_Timer_Voz_App_v1_3.apk</code></td><td>La app de Android, versión 1.3</td></tr>
+    <tr><td><code>PRS_Timer_Voz_Instructivo_v18.pdf</code></td><td>Este instructivo en PDF</td></tr>
   </table>
   <ul>
     <li><a href="https://drive.google.com/drive/folders/1an5J0CpKaEJ-mXKpKTHvsj7ES79j6TT6">Carpeta en Google Drive</a> (solo para descargar)</li>
     <li><a href="https://github.com/vicentemack/timer-voz">Código en GitHub</a> (programa, app y páginas)</li>
     <li>Dónde comprar el StickS3: <a href="https://www.amazon.com.mx/M5Stack-Official-M5StickS3-ESP32S3-desarrollo/dp/B0GWHN8HK3">Amazon México</a> · <a href="https://www.mercadolibre.com.mx/m5stack-m5sticks3-esp32-s3-portable-iot-development-kit/p/MLM2092221610">Mercado Libre</a> · AliExpress (búscalo como “M5StickS3”)</li>
   </ul>
-  <p class="nota">PRS Timer Voz · versión beta · programa 3.35 · 6 de diciembre de 2026</p>
+  <p class="nota">PRS Timer Voz · versión beta · programa 3.36 · app 1.3 · 7 de diciembre de 2026</p>
 </main>
 </body>
 </html>
