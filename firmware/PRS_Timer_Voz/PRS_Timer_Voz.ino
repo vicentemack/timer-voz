@@ -40,7 +40,8 @@
 //    medio (antes de 1 a 10 g de 1 en 1). Adelanto de un cuarto de segundo (antes medio).
 //    Al telefono le avisa LISTO con la espera de 5 s, y LISTO10 o LISTO15 con la de 10 o 15 s:
 //    la app 1.2 no dice nada con esos (su frase dice "cinco segundos"); la 1.3 dice su frase
-//    con cualquier espera. Al prenderlo, 2 s con el nombre del timer y la version.
+//    con cualquier espera. Al prenderlo, 3 s con el nombre del timer, la version y el aviso
+//    "Revisa que la app diga este nombre" (la app muestra "Conectado a TimerS3-XXXX").
 //  - Bips (v3.29): 3 al picar el azul y 3 cuando queda armado, de 0.12 s con 0.12 s de pausa;
 //    6 cortitos al arrancar el tiempo (0.07 s con 0.075 s de pausa, ~0.8 s); y 6 al acabarse
 //    el tiempo, de 0.12 s con 0.12 s de pausa (como desde la v3.23).
@@ -128,7 +129,8 @@
 // Procesador a 80 MHz para ahorrar bateria (de fabrica corre a 240 MHz).
 // NOMBRE (v3.32): cada timer se anuncia con su propio nombre, TimerS3-XXXX, con las ultimas 4
 // cifras de su direccion Bluetooth; de la v3.32 a la v3.35 se veia en la pantalla del timer, en listo.
-// Desde la v3.36 sale 2 s al prenderlo, con la version (en listo ahora va la ESPERA).
+// Desde la v3.36 sale 3 s al prenderlo, con la version y el aviso "Revisa que la app diga este
+// nombre" (en listo ahora va la ESPERA).
 // La app se queda con el primer timer que encuentra; la pagina de voz muestra la lista para escoger.
 // Asi varios timers en la misma escuadra no se confunden. Para un nombre fijo, ponlo en BLE_NOMBRE.
 // TELEFONO (v3.30): por Bluetooth de bajo consumo (BLE) se anuncia por su nombre y le avisa
@@ -176,7 +178,7 @@ const int      N_ESPERAS        = 3;
 int            iEspera          = 0;        // 5 s, si nunca se ha cambiado (de la v3.29 a la v3.35, fija en 5 s)
 const uint32_t ADELANTO_MS      = 250;      // v3.34: el tiempo arranca con esto ya corrido (lo que tardas en reaccionar al bip del RO); v3.36: 0.25 s (antes 0.5 s)
 const uint32_t BATERIA_CADA_MS  = 5000;     // cada cuanto revisa la bateria
-const uint32_t NOMBRE_MS        = 2000;     // v3.36: al prenderlo, el nombre del timer y la version se ven este tiempo
+const uint32_t NOMBRE_MS        = 3000;     // v3.36: al prenderlo, el nombre del timer, la version y el aviso se ven este tiempo
 const uint16_t REGRESAR_MS      = 1500;     // azul apretado este tiempo: regresa al inicio, cambia el tiempo (prueba) o la espera (listo, v3.36)
 const uint32_t PRUEBA_CADA_MS   = 250;      // refresco de la pantalla de prueba
 const uint32_t CONFIRMAR_MS     = 5000;     // tiempo para confirmar el borrado del registro
@@ -801,16 +803,17 @@ void pantallaTimer() {
 
 void colorTexto(uint16_t c) { M5.Display.setTextColor(c, TFT_BLACK); }   // pantalla de prueba: letras sobre negro
 
-void pantallaNombre() {                    // v3.36: al prenderlo, el nombre del timer y la version (2 s)
+void pantallaNombre() {                    // v3.36: al prenderlo, el nombre del timer, la version y el aviso (3 s)
   int ancho = M5.Display.width();
-  const char* lineas[3] = {"PRS Timer Voz", bleNombre, "v" VERSION_PRG};
-  const uint16_t colores[3] = {TFT_WHITE, TFT_YELLOW, TFT_LIGHTGREY};
+  const char* lineas[5] = {"PRS Timer Voz", bleNombre, "v" VERSION_PRG, "Revisa que la app", "diga este nombre"};
+  const uint16_t colores[5] = {TFT_WHITE, TFT_YELLOW, TFT_LIGHTGREY, TFT_WHITE, TFT_WHITE};
+  const int y[5] = {52, 76, 100, 146, 166};          // el aviso, separado abajo del nombre y la version
   M5.Display.setTextSize(1);
-  for (int i = 0; i < 3; i++) {
+  for (int i = 0; i < 5; i++) {
     M5.Display.setFont(&fonts::Font2);                   // la misma letra de 16 px de los letreros de listo
     if (M5.Display.textWidth(lineas[i]) > ancho) M5.Display.setFont(&fonts::Font0);   // un nombre fijo muy largo
     M5.Display.setTextColor(colores[i], TFT_BLACK);
-    M5.Display.setCursor((ancho - M5.Display.textWidth(lineas[i])) / 2, 84 + i * 24);
+    M5.Display.setCursor((ancho - M5.Display.textWidth(lineas[i])) / 2, y[i]);
     M5.Display.print(lineas[i]);
   }
   M5.Display.setFont(&fonts::Font0);                     // regresa a la letra normal de todo lo demas
@@ -1101,7 +1104,7 @@ void setup() {
   M5.Speaker.end();
   aplicarGanancia();
   M5.Mic.begin();
-  while (millis() - tNombre < NOMBRE_MS) delay(10);   // v3.36: que el nombre se alcance a ver 2 s
+  while (millis() - tNombre < NOMBRE_MS) delay(10);   // v3.36: que el nombre y el aviso se alcancen a leer (3 s)
   M5.Display.fillScreen(TFT_BLACK);
   redibujar = true;
   tCuenta = millis();

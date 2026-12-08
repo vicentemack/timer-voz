@@ -72,7 +72,7 @@ public class MainActivity extends Activity {
                 + "al acabarse la espera, “Armado. Ya puedes decirle listo al R. O.”; al arrancar, 6 pitidos cortos; "
                 + "“sesenta”, “cuarenta y cinco” y “veinticinco”; la cuenta de diez a uno; y en 0, 6 pitidos largos. "
                 + "Funciona con la pantalla apagada: deja la app conectada. Cuando vuelves a prender el timer, se conecta solo. "
-                + "La primera vez, prende solo tu timer: la app se queda con él (su nombre sale 2 segundos en la pantalla del timer al prenderlo).",
+                + "La primera vez, prende solo tu timer: la app se queda con él (su nombre sale 3 segundos en la pantalla del timer al prenderlo; aquí arriba dice “Conectado a” y el nombre).",
                 14, false), margen());
 
         col.addView(texto("Avisos recibidos", 16, true), margen());
